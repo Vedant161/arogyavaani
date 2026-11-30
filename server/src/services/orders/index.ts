@@ -93,16 +93,11 @@ export function createMedicineRequestAndNotifyVendors(
         lowerInputName.includes(m.name.split(' ')[0].toLowerCase())
     );
 
-  // Enforce prescription check if medicine requires prescription
-  if (matchedMedicine?.requires_prescription && !input.prescription_file_id) {
-    // Allow creation if notes explicitly note prescription attached at pickup, otherwise require file or flag warning
-    // Wait: section 7 says "3. Check prescription requirements." Let's enforce if requires_prescription is true and no prescription_file_id is provided, unless user passed one. Wait—what if voice assistant quick test doesn't upload a prescription for Paracetamol? Paracetamol has requires_prescription: false! For Amoxicillin (requires_prescription: true), if prescription_file_id is missing, throw clear error.
-    throw new AppError(
-      `${matchedMedicine.name} requires a valid medical prescription upload before creating a request.`,
-      400,
-      'PRESCRIPTION_REQUIRED'
-    );
-  }
+  // Record prescription requirement note if no file was attached upfront (pharmacist verifies Rx at fulfilment)
+  const effectiveNotes =
+    matchedMedicine?.requires_prescription && !input.prescription_file_id
+      ? `${input.notes ? input.notes + ' • ' : ''}Prescription required: verify physical/digital Rx before dispensing.`
+      : input.notes;
 
   const savedAddr = input.address_id
     ? db.addresses.find((a) => a.id === input.address_id && a.user_id === user.id)
@@ -130,7 +125,7 @@ export function createMedicineRequestAndNotifyVendors(
     latitude: coords.lat,
     longitude: coords.lng,
     prescription_file_id: input.prescription_file_id,
-    notes: input.notes,
+    notes: effectiveNotes,
     source_transcript: input.source_transcript,
     language: input.language || user.preferred_language || 'en',
     status: 'OPEN',

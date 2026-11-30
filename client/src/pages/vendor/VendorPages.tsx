@@ -17,10 +17,15 @@ export const VendorDashboardPage: React.FC = () => {
 
   const load = useCallback(async () => {
     try {
+      const canFetchVerifiedEndpoints = vendor && vendor.verification_status === 'VERIFIED';
       const [reqRes, ordRes, invRes, txRes] = await Promise.all([
-        api.get('/vendors/requests').catch(() => ({ data: { data: { requests: [] } } })),
+        canFetchVerifiedEndpoints
+          ? api.get('/vendors/requests').catch(() => ({ data: { data: { requests: [] } } }))
+          : Promise.resolve({ data: { data: { requests: [] } } }),
         api.get('/orders'),
-        api.get('/inventory').catch(() => ({ data: { data: { inventory: [] } } })),
+        canFetchVerifiedEndpoints
+          ? api.get('/inventory').catch(() => ({ data: { data: { inventory: [] } } }))
+          : Promise.resolve({ data: { data: { inventory: [] } } }),
         api.get('/transactions')
       ]);
       setIncoming(reqRes.data.data.requests || []);
@@ -30,7 +35,7 @@ export const VendorDashboardPage: React.FC = () => {
     } catch {
       // ignore
     }
-  }, []);
+  }, [vendor]);
 
   useEffect(() => {
     load();
@@ -160,7 +165,7 @@ export const VendorRequestsPage: React.FC = () => {
     } catch (err: unknown) {
       setError(
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Unable to load vendor requests'
+        'Unable to load vendor requests'
       );
     }
   }, []);
@@ -193,7 +198,7 @@ export const VendorRequestsPage: React.FC = () => {
     } catch (err: unknown) {
       setError(
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Failed to submit quotation'
+        'Failed to submit quotation'
       );
     }
   };
@@ -489,7 +494,7 @@ export const VendorOrdersPage: React.FC = () => {
     } catch (err: unknown) {
       setError(
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Failed to transition order status'
+        'Failed to transition order status'
       );
     }
   };
@@ -610,12 +615,14 @@ export const VendorProfilePage: React.FC = () => {
     try {
       const res = await api.get('/vendors/profile');
       const v = res.data.data.vendor;
-      setPharmacyName(v.pharmacy_name);
-      setLicenseNumber(v.license_number);
-      setPhone(v.phone);
-      setAddressLine(v.address_line);
-      setArea(v.area);
-      setPincode(v.pincode);
+      if (v) {
+        setPharmacyName(v.pharmacy_name);
+        setLicenseNumber(v.license_number);
+        setPhone(v.phone);
+        setAddressLine(v.address_line);
+        setArea(v.area);
+        setPincode(v.pincode);
+      }
       setDocs(res.data.data.documents || []);
     } catch {
       // new vendor not registered yet
@@ -661,7 +668,7 @@ export const VendorProfilePage: React.FC = () => {
     } catch (err: unknown) {
       setError(
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Failed to save pharmacy profile'
+        'Failed to save pharmacy profile'
       );
     }
   };
@@ -679,12 +686,12 @@ export const VendorProfilePage: React.FC = () => {
         document_type: 'DRUG_LICENSE_FORM_20_21'
       });
       await fetch(res.data.data.uploadUrl, { method: 'PUT', body: file }).catch(() => undefined);
-      setMsg('Verification document uploaded to private AWS S3 bucket.');
+      setMsg('Verification document uploaded securely.');
       loadVendor();
     } catch (err: unknown) {
       setError(
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Document upload failed'
+        'Document upload failed'
       );
     }
   };
@@ -748,10 +755,10 @@ export const VendorProfilePage: React.FC = () => {
 
       <div className="card">
         <h2 className="card-title" style={{ marginBottom: '0.75rem' }}>
-          <Upload size={20} /> Private AWS S3 Verification Documents
+          <Upload size={20} /> Pharmacy Verification Documents
         </h2>
         <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-          Upload Pharmacy Drug License (Form 20/21) or GST Certificate (PDF/JPG/PNG up to 10MB). Stored privately in S3 via presigned URLs.
+          Upload Pharmacy Drug License (Form 20/21) or GST Certificate (PDF/JPG/PNG up to 10MB). Stored in an encrypted compliance vault.
         </p>
         <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={handleDocUpload} className="form-input" />
         <div style={{ marginTop: '1rem' }}>

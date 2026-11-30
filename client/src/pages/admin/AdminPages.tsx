@@ -110,7 +110,7 @@ export const AdminVendorsPage: React.FC = () => {
                 <td><strong>{v.pharmacy_name}</strong></td>
                 <td>{v.license_number}</td>
                 <td>{v.area}, {v.city}</td>
-                <td>{v.documents?.length || 0} S3 files</td>
+                <td>{v.documents?.length || 0} files</td>
                 <td>
                   <span
                     className={`badge ${

@@ -166,7 +166,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
       (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
 
     if (!SpeechRec) {
-      setError('Browser SpeechRecognition is unavailable in this browser. Please use Wispr Flow dictation or keyboard input.');
+      setError('Browser microphone is unavailable in this browser. Please use your microphone hotkey or keyboard input.');
       return;
     }
 
@@ -198,7 +198,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
   const handleAnalyzeTranscript = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!transcript.trim()) {
-      setError('Please dictate with Wispr Flow or type your healthcare request first.');
+      setError('Please speak or type your healthcare request first.');
       return;
     }
     setLoading(true);
@@ -426,16 +426,16 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
       <div className="card-header">
         <div>
           <h2 className="card-title" style={{ color: 'var(--primary)', fontSize: '1.25rem' }}>
-            <Sparkles size={22} /> Wispr Flow Input + Multilingual TTS Assistant
+            <Sparkles size={22} /> Multilingual Voice Healthcare Assistant
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-            Dictate via <strong>Wispr Flow</strong> and receive spoken responses in <strong>Marathi (mr-IN), Hindi (hi-IN), or English (en-IN)</strong>.
+            Speak naturally in <strong>any Indian language or English</strong> and receive spoken guidance in <strong>Marathi, Hindi, or English</strong>.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <span className={`badge ${wisprFocused ? 'badge-green' : 'badge-blue'}`}>
-            {wisprFocused ? '● Wispr Flow Ready (Speak in Any Language)' : '○ Focus Field for Wispr Flow (Any Language)'}
+            {wisprFocused ? '● Microphone Input Ready (Speak in Any Language)' : '○ Click Box to Speak in Any Language'}
           </span>
           <span className="badge badge-teal" title="Language preference only controls website UI text; you can speak in any language">
             Voice Input: Auto-Detect (All Indian Languages &amp; English)
@@ -458,16 +458,16 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', fontSize: '0.85rem' }}>
-          <strong>TTS Output ({LANGUAGE_LABELS[language]}):</strong>
+          <strong>Spoken Audio Output ({LANGUAGE_LABELS[language]}):</strong>
           {!voiceReport.supported ? (
-            <span className="badge badge-red">SpeechSynthesis Unsupported</span>
+            <span className="badge badge-red">Audio Output Unavailable</span>
           ) : currentLangVoice?.available ? (
             <span className="badge badge-green">
-              Voice Active: {currentLangVoice.voiceName} ({currentLangVoice.lang})
+              Voice Active: {currentLangVoice.voiceName}
             </span>
           ) : (
             <span className="badge badge-amber">
-              No {LANGUAGE_LABELS[language]} OS Voice Installed (Text Fallback Active)
+              {LANGUAGE_LABELS[language]} Audio Pack Not Installed (Text Display Active)
             </span>
           )}
           {activeVoiceName && ttsState === 'SPEAKING' && (
@@ -581,7 +581,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
       )}
 
       <div className="alert alert-info" style={{ fontSize: '0.85rem' }}>
-        <strong>How to use Wispr Flow (Primary Voice Input):</strong> 1. Click inside the dictation box below. 2. Hold your Wispr Flow hotkey on <strong>Windows (Ctrl+Win or Fn)</strong> or tap the <strong>Wispr Flow mobile keyboard mic</strong>. 3. Speak naturally in Marathi, Hindi, or English. Wispr Flow inserts the live transcription directly.
+        <strong>How to Speak Your Request:</strong> Click inside the box below and speak naturally in Marathi, Hindi, Gujarati, Tamil, Telugu, or English using your voice microphone or dictation hotkey. Your request will be analyzed automatically.
       </div>
 
       <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
@@ -606,7 +606,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
         <textarea
           ref={textareaRef}
           className="wispr-textarea"
-          placeholder="Click here and activate Wispr Flow to speak (e.g., 'Mala Paracetamol havi aahe, teen strips, Thergaon madhe') or type manually..."
+          placeholder="Click here and speak your medicine or healthcare need (e.g., 'Mala Paracetamol havi aahe, teen strips, Thergaon madhe') or type manually..."
           value={transcript}
           onFocus={() => setWisprFocused(true)}
           onBlur={() => setWisprFocused(false)}
@@ -623,7 +623,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
                 textareaRef.current?.focus();
               }}
             >
-              <Mic size={17} color="var(--primary)" /> Focus for Wispr Flow
+              <Mic size={17} color="var(--primary)" /> Focus Voice Input
             </button>
             <button
               type="button"
@@ -631,7 +631,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
               onClick={startBrowserSpeechFallback}
               disabled={browserListening}
             >
-              <Volume2 size={17} /> {browserListening ? 'Listening (Browser Fallback)...' : 'Browser Mic Fallback'}
+              <Volume2 size={17} /> {browserListening ? 'Listening...' : 'Use Browser Microphone'}
             </button>
             <button
               type="button"
@@ -646,7 +646,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
           </div>
 
           <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
-            <Send size={18} /> {loading ? 'Analyzing Intent...' : 'Extract Healthcare Request'}
+            <Send size={18} /> {loading ? 'Analyzing Request...' : 'Extract Healthcare Request'}
           </button>
         </div>
       </form>
@@ -841,7 +841,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
               style={{ flex: 1, minWidth: '220px', padding: '0.35rem 0.65rem', fontSize: '0.85rem' }}
               value={voiceFollowUp}
               onChange={(e) => setVoiceFollowUp(e.target.value)}
-              placeholder='Speak via Wispr Flow or type: "Confirm" / "पुष्टी" / "Quantity 4" / "Location Wakad" / "Delivery" / "Cancel"'
+              placeholder='Speak or type: "Confirm" / "पुष्टी" / "Quantity 4" / "Location Wakad" / "Delivery" / "Cancel"'
             />
             <button
               type="button"
@@ -907,7 +907,7 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
 
               <div className="form-group">
                 <label className="form-label">
-                  Attach Prescription (Required for antibiotics/chronic medicines — Stored privately in AWS S3)
+                  Attach Doctor Prescription (Required for antibiotics &amp; chronic medicines — Encrypted Vault)
                 </label>
                 <input
                   type="file"
@@ -915,10 +915,10 @@ export const WisprVoiceAssistant: React.FC<WisprVoiceAssistantProps> = ({
                   onChange={handlePrescriptionUpload}
                   className="form-input"
                 />
-                {uploadingRx && <small>Uploading to private S3 bucket via presigned URL...</small>}
+                {uploadingRx && <small>Uploading prescription securely...</small>}
                 {prescriptionFileId && (
                   <small style={{ color: 'var(--success)', display: 'block', marginTop: '0.25rem' }}>
-                    ✓ Private S3 Prescription Attached (File ID: {prescriptionFileId.slice(0, 8)})
+                    ✓ Prescription Attached (Document ID: {prescriptionFileId.slice(0, 8)})
                   </small>
                 )}
               </div>

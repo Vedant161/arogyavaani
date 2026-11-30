@@ -49,7 +49,22 @@ export const authenticateUser = async (req: Request, _res: Response, next: NextF
       }
     }
 
-    const profile = db.profiles.find((p) => p.id === userId);
+    let profile = db.profiles.find((p) => p.id === userId);
+    if (!profile && userId && supabaseAdmin && env.NODE_ENV !== 'test') {
+      try {
+        const { data: remoteProfile } = await supabaseAdmin
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .maybeSingle();
+        if (remoteProfile) {
+          profile = remoteProfile as Profile;
+          db.profiles.push(profile);
+        }
+      } catch {
+        // ignore
+      }
+    }
     if (!profile) {
       throw new AppError('Authenticated user profile not found', 401, 'PROFILE_NOT_FOUND');
     }

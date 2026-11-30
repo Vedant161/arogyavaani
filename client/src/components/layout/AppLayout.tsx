@@ -24,7 +24,7 @@ const NAV_I18N: Record<
 > = {
   en: {
     dashboard: 'Dashboard',
-    assistant: 'Wispr Voice AI',
+    assistant: 'Voice Assistant',
     medicines: 'Medicines',
     requests: 'Requests',
     orders: 'Orders',
@@ -32,14 +32,14 @@ const NAV_I18N: Record<
     doctors: 'Doctors',
     blood: 'Blood Aid',
     chw: 'Rural CHW Mode',
-    ledger: 'Ledger',
+    ledger: 'Payments',
     addresses: 'Addresses',
     profile: 'Profile',
     logout: 'Logout'
   },
   hi: {
     dashboard: 'डैशबोर्ड',
-    assistant: 'वाइस सहायक (AI)',
+    assistant: 'वाइस सहायक',
     medicines: 'दवाइयाँ',
     requests: 'अनुरोध',
     orders: 'ऑर्डर',
@@ -47,14 +47,14 @@ const NAV_I18N: Record<
     doctors: 'डॉक्टर',
     blood: 'रक्त सहायता',
     chw: 'ग्रामीण आशा मोड',
-    ledger: 'खाता (Ledger)',
+    ledger: 'भुगतान खाता',
     addresses: 'पते',
     profile: 'प्रोफ़ाइल',
     logout: 'लॉगआउट'
   },
   mr: {
     dashboard: 'डॅशबोर्ड',
-    assistant: 'व्हॉइस सहाय्यक (AI)',
+    assistant: 'व्हॉइस सहाय्यक',
     medicines: 'औषधे',
     requests: 'विनंत्या',
     orders: 'ऑर्डर्स',
@@ -62,7 +62,7 @@ const NAV_I18N: Record<
     doctors: 'डॉक्टर',
     blood: 'रक्त मदत',
     chw: 'ग्रामीण आशा मोड',
-    ledger: 'हिशोब (Ledger)',
+    ledger: 'पेमेंट हिशोब',
     addresses: 'पत्ते',
     profile: 'प्रोफाईल',
     logout: 'लॉगआउट'
@@ -205,7 +205,7 @@ export function parseGlobalVoiceCommand(
       spokenFeedback: {
         mr: 'व्हॉइस सहाय्यक उघडत आहे.',
         hi: 'वाइस सहायक खोला जा रहा है।',
-        en: 'Opening Wispr Voice Assistant.'
+        en: 'Opening Voice Assistant.'
       }
     };
   }
@@ -437,7 +437,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setVoiceStatus('Use Wispr Flow hotkey (Ctrl+Win / Fn) in the voice command input.');
+      setVoiceStatus('Please use your microphone hotkey or type in the voice command input.');
       return;
     }
 
@@ -544,14 +544,15 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       {user && (
         <div
           style={{
-            background: '#F0FDFA',
-            borderBottom: '1px solid #CCFBF1',
-            padding: '0.45rem 1.25rem',
+            background: 'linear-gradient(90deg, #EFF6FF 0%, #F0FDFA 50%, #EFF6FF 100%)',
+            borderBottom: '1px solid #BAE6FD',
+            padding: '0.55rem 1.75rem',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.6rem',
+            gap: '0.65rem',
             flexWrap: 'wrap',
-            fontSize: '0.82rem'
+            fontSize: '0.83rem',
+            boxShadow: 'inset 0 -1px 0 rgba(14, 165, 233, 0.08)'
           }}
         >
           <span className="badge badge-teal" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
@@ -569,7 +570,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 executeGlobalVoiceCommand(voiceCmd);
               }
             }}
-            placeholder='Speak anywhere via Wispr Flow: "Open orders", "ऑषधे", "रुग्णालये", "Read page", "Pay now", "Marathi", or dictate a medicine request...'
+            placeholder='Speak or type a command: "Open orders", "औषधे", "रुग्णालये", "Read page", "Pay now", "Marathi", or speak a medicine need...'
           />
           <button
             type="button"

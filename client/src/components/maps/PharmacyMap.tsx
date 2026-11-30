@@ -82,7 +82,7 @@ export const HealthcareMap: React.FC<HealthcareMapProps> = ({
           <span className="badge badge-teal">● Dr: Doctor</span>
         </div>
         <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-          Map data &copy; OpenStreetMap contributors • Routing: OSRM
+          Interactive Healthcare Map &amp; Road Routing
         </span>
       </div>
 
@@ -110,7 +110,7 @@ export const HealthcareMap: React.FC<HealthcareMapProps> = ({
             fontWeight: 600
           }}
         >
-          Loading OpenStreetMap &amp; live coordinates...
+          Loading interactive map &amp; live coordinates...
         </div>
       ) : (
         <>

@@ -50,7 +50,7 @@ const ProtectedRoute: React.FC<{
 export const App: React.FC = () => {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AppLayout>
           <Routes>
             {/* Public Routes */}
