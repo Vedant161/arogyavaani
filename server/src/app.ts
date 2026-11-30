@@ -22,7 +22,15 @@ app.use(
 );
 app.use(
   cors({
-    origin: [env.CLIENT_URL, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, callback) => {
+      // Allow localhost dev and any deployed frontends
+      const allowed = [env.CLIENT_URL, 'http://localhost:5173', 'http://127.0.0.1:5173', 'https://arogyavaani-eta.vercel.app'];
+      if (!origin || allowed.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     credentials: true
   })
 );

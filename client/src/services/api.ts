@@ -14,15 +14,15 @@ let memoryToken: string | null = null;
 export const setAuthToken = (token: string | null) => {
   memoryToken = token;
   if (token) {
-    sessionStorage.setItem('arogyavaani_jwt', token);
+    localStorage.setItem('arogyavaani_jwt', token);
   } else {
-    sessionStorage.removeItem('arogyavaani_jwt');
+    localStorage.removeItem('arogyavaani_jwt');
   }
 };
 
 export const getAuthToken = (): string | null => {
   if (memoryToken) return memoryToken;
-  return sessionStorage.getItem('arogyavaani_jwt');
+  return localStorage.getItem('arogyavaani_jwt');
 };
 
 api.interceptors.request.use((config) => {
